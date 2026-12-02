@@ -14,8 +14,8 @@ function renderExperience() {
       var label = document.createElement('label');
       label.textContent = field[1];
       var input = document.createElement(field[0] === 'description' ? 'textarea' : 'input');
-      input.value = item[field[0]];
-      input.addEventListener('input', function() { item[field[0]] = input.value; });
+      input.value = item[field[0]] || '';
+      input.addEventListener('input', function() { item[field[0]] = input.value; markDirty(); });
       label.appendChild(input);
       group.appendChild(label);
       card.appendChild(group);
@@ -23,7 +23,7 @@ function renderExperience() {
     var remove = document.createElement('button');
     remove.className = 'btn';
     remove.textContent = '删除';
-    remove.addEventListener('click', function() { experienceData.splice(index, 1); renderExperience(); });
+    remove.addEventListener('click', function() { experienceData.splice(index, 1); markDirty(); renderExperience(); });
     card.appendChild(remove);
     list.appendChild(card);
   });
@@ -34,9 +34,10 @@ async function loadExperience() {
 }
 function addExperience() {
   experienceData.push({period: '', title: '', org: '', description: ''});
+  markDirty();
   renderExperience();
 }
 async function saveExperience() {
-  try { await api('PUT', '/api/experience', experienceData); toast('经历已保存'); }
+  try { await api('PUT', '/api/experience', experienceData); markClean(); toast('经历已保存'); }
   catch (e) { toast(e.message, true); }
 }
