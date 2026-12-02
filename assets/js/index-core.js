@@ -103,6 +103,7 @@ function _musicPlay() {
 function _musicSelect(row) {
   if (!row || !row.dataset.src) return;
   ++musicRequest;
+  musicSeeking = false;
   curRow = row;
   player.src = encodeURI(row.dataset.src);
   document.getElementById('mini-player').hidden = false;

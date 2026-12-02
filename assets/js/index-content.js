@@ -20,7 +20,7 @@ function renderMusic(data) {
       '<span class="music-play" aria-hidden="true">▶</span></span>' +
       '<span class="shelf-title title">' + htmlEncode(m.title) + '</span>' +
       '<span class="shelf-excerpt artist">' + htmlEncode([m.artist, m.album].filter(Boolean).join(' · ')) + '</span>' +
-      '<span class="time"></span></button></article>';
+      '</button></article>';
   }).join('');
 }
 

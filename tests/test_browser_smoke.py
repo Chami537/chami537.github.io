@@ -860,6 +860,7 @@ def test_music_cards_player_and_fallbacks(live_server, browser):
         expect(page.locator('#music-list img')).to_have_count(5)
         assert page.locator('#music-list').evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 3
         expect(page.locator('#mini-player')).to_be_hidden()
+        assert cards.first.locator('.shelf-title').evaluate('el => getComputedStyle(el).fontFamily') == page.locator('#stories-block').evaluate('el => getComputedStyle(el).fontFamily')
         cards.first.locator('button').click()
         expect(page.locator('#mini-player')).to_be_visible()
         expect(cards.first).to_have_class(__import__('re').compile('is-playing'))
@@ -893,3 +894,70 @@ def test_music_cards_player_and_fallbacks(live_server, browser):
         expect(cards.first).to_have_class(__import__('re').compile('is-playing'))
     finally:
         fallback.close()
+
+
+def test_music_seek_switch_end_and_play_failure(live_server, browser):
+    from playwright.sync_api import expect
+    import re
+
+    page = browser.new_page()
+    try:
+        page.goto(live_server + '/index.html', wait_until='domcontentloaded')
+        cards = page.locator('#music-list .music-row')
+        expect(cards).to_have_count(5)
+        cards.first.locator('button').click()
+        expect(page.locator('#mini-seek')).to_be_enabled()
+        page.locator('#mini-seek').evaluate("el => { el.value = 10; el.dispatchEvent(new Event('input', {bubbles:true})); }")
+        expect(page.locator('#mini-current')).to_have_text('0:10')
+        page.locator('#player').evaluate("el => { el.pause(); el.dispatchEvent(new Event('ended')); }")
+        expect(cards.nth(1)).to_have_class(re.compile('is-current'))
+        expect(page.locator('#mini-seek')).to_have_value('0')
+        expect(page.locator('#mini-current')).to_have_text('0:00')
+        expect(page.locator('#mini-seek')).to_be_enabled()
+        page.locator('#player').evaluate("el => { el.currentTime = 5; el.dispatchEvent(new Event('timeupdate')); }")
+        expect(page.locator('#mini-current')).to_have_text('0:05')
+        cards.last.locator('button').click()
+        expect(cards.last).to_have_class(re.compile('is-current'))
+        expect(page.locator('#mini-next')).to_be_disabled()
+        page.locator('#player').evaluate("el => { el.pause(); el.dispatchEvent(new Event('ended')); }")
+        expect(cards.last).to_have_class(re.compile('is-paused'))
+        expect(page.locator('#mini-next')).to_be_disabled()
+        page.locator('#player').evaluate("el => { el.play = () => Promise.reject(new Error('denied')); }")
+        page.locator('#mini-toggle').click()
+        expect(page.locator('#mini-error')).to_have_text('播放失败，请重试')
+    finally:
+        page.close()
+
+
+def test_admin_music_album_cover_roundtrip(live_server, browser):
+    from playwright.sync_api import expect
+
+    entry = {'id': 1, 'title': 'Song', 'artist': 'Artist', 'filename': 'song.mp3',
+             'album': 'Old album', 'cover': 'images/music/old.jpg'}
+    writes = []
+    def music_api(route):
+        if route.request.method == 'PUT':
+            writes.append(route.request.post_data_json)
+            entry.update(writes[-1])
+            route.fulfill(json=entry)
+        else:
+            route.fulfill(json=[entry])
+    page = browser.new_page()
+    page.route('**/api/music**', music_api)
+    try:
+        page.goto(live_server + '/', wait_until='domcontentloaded')
+        page.locator('.tab-btn[data-tab="music"]').click()
+        page.locator('#music-list .card button', has_text='编辑').click()
+        expect(page.locator('#music-album')).to_have_value('Old album')
+        expect(page.locator('#music-cover')).to_have_value('images/music/old.jpg')
+        page.locator('#music-album').fill('New album')
+        page.locator('#music-cover').fill('images/music/new.jpg')
+        page.locator('#music-form button', has_text='保存并上传').click()
+        expect(page.locator('#music-form')).to_be_hidden()
+        assert writes[0]['album'] == 'New album'
+        assert writes[0]['cover'] == 'images/music/new.jpg'
+        page.locator('#music-list .card button', has_text='编辑').click()
+        expect(page.locator('#music-album')).to_have_value('New album')
+        expect(page.locator('#music-cover')).to_have_value('images/music/new.jpg')
+    finally:
+        page.close()
