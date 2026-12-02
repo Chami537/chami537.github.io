@@ -1,10 +1,13 @@
 [
   "Python",
-  "Flask",
+  "FastAPI",
+  "Kotlin",
+  "Jetpack Compose",
+  "Go",
+  "Docker",
+  "pytest",
   "Git",
-  "C#",
-  "Markdown",
-  "HTML",
   "JavaScript",
-  "Fastapi"
+  "HTML/CSS",
+  "Markdown"
 ]

@@ -1,15 +1,15 @@
 {
-  "content": "HITSZ 大二 \nCS 学生、摄影师，现居深圳。\n喜欢拍天空，写点随笔，偶尔做点小工具。\n相信好的设计不需要太多解释。",
+  "content": "HITSZ 大二 CS 学生、摄影师，现居深圳。\n深圳市墨矩科技 AI 开发实习生，做 AI 投研 Agent 的数据与情报层、会议纪要与 LLM 引用校验。\nHITA 共同维护者，主导 ReAct AI 助手；校内开源技术协会（OSA）核心成员。\n喜欢拍天空，写点随笔。相信好的设计不需要太多解释。",
   "tags": [
     "CS Student",
-    "ShenZhen/Hong Kong",
+    "Shenzhen",
+    "AI Application",
+    "Python",
+    "Kotlin",
+    "Go",
     "Photographer",
     "Reading",
-    "Vibe Coding",
-    "Investment",
-    "Riding",
-    "Python",
-    "C#"
+    "Vibe Coding"
   ],
   "avatar": "images/avatar-520.webp"
 }

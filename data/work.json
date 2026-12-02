@@ -1,15 +1,50 @@
 [
   {
+    "id": 7,
+    "title": "meeting-assistant",
+    "description": "AI 文档与会议处理系统（脱敏开源）：自建 Qwen3-ASR 会议纪要、逐句引用校验、数字完整匹配；1,198 个测试通过",
+    "url": "https://github.com/Chami537/meeting-assistant",
+    "repo": "Chami537/meeting-assistant",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "vLLM"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "summary-citation-check",
+    "description": "LLM 引用与数字校验器（脱敏开源）：逐句 chunk 引用核对、数字完整匹配、一次重写与删句规则",
+    "url": "https://github.com/Chami537/summary-citation-check",
+    "repo": "Chami537/summary-citation-check",
+    "tags": [
+      "Python",
+      "LLM"
+    ]
+  },
+  {
     "id": 2,
-    "title": "HITA Agent",
-    "description": "哈工大课表管理系统 · 周视图/考试倒计时/成绩查询",
+    "title": "HITA",
+    "description": "面向哈工大三校区学生的工具 App · ReAct AI 助手（12 类工具）/ 课表 / 空教室 / 成绩查询",
     "url": "https://github.com/HIT-A/HITA_Android",
     "repo": "HIT-A/HITA_Android",
     "tags": [
       "Kotlin",
-      "Jetpack Compose"
+      "Jetpack Compose",
+      "AI Agent"
     ],
     "stars": 24
+  },
+  {
+    "id": 9,
+    "title": "multi-agent-core",
+    "description": "多 Agent 调度框架：协议 v0.2、难度→模型选型约束、四家 Runner 适配器",
+    "url": "https://github.com/Chami537/multi-agent-core",
+    "repo": "Chami537/multi-agent-core",
+    "tags": [
+      "Multi-Agent",
+      "Protocol"
+    ]
   },
   {
     "id": 3,
@@ -26,7 +61,7 @@
   {
     "id": 6,
     "title": "本站",
-    "description": " HTML/CSS/JS · 后端管理 · panel",
+    "description": "自研 Python SSG 个人站：本地 CMS、增量构建、照片墙与随笔",
     "url": "https://github.com/Chami537/chami537.github.io",
     "repo": "Chami537/chami537.github.io",
     "tags": [
