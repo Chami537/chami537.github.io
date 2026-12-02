@@ -663,14 +663,22 @@ def test_stories_gallery_mixed_order_expansion_themes_and_mobile(live_server, br
     ]}))
     try:
         page.goto(live_server + '/index.html', wait_until='domcontentloaded')
-        page.locator('#stories').wait_for(state='visible')
+        page.locator('#stories-block').wait_for(state='visible')
+        assert page.locator('section#favorites').count() == 1
+        assert page.locator('#favorites #stories-list').count() == 1
+        assert page.locator('#favorites #music-list').count() == 1
+        assert page.locator('#favorites span#stories').count() == 1
+        assert page.locator('#favorites span#music').count() == 1
+        assert page.locator('nav a[href="#stories"], nav a[href="#music"]').count() == 0
+        assert page.locator('section#stories, section#music').count() == 0
+        assert page.locator('[id]').evaluate_all('(els) => new Set(els.map(e => e.id)).size === els.length')
         assert page.locator('#stories-list .shelf-card').count() == 8
         assert page.locator('#stories-list .shelf-title').all_text_contents() == [
             s['title'] for s in sample
         ]
         assert page.locator('#stories-list script').count() == 0
-        assert page.locator('#stories-nav').is_visible()
-        assert page.locator('#stories .shelf-all, #stories .shelf-filters, #stories a[href*=shelf]').count() == 0
+        assert page.locator('nav a[href="#favorites"]').is_visible()
+        assert page.locator('#stories-block .shelf-all, #stories-block .shelf-filters, #stories-block a[href*=shelf]').count() == 0
         assert page.locator('#stories-list').evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
         cover = page.locator('#story-1 .shelf-cover').bounding_box()
         title = page.locator('#story-1 .shelf-title').bounding_box()
@@ -721,7 +729,7 @@ def test_stories_gallery_mixed_order_expansion_themes_and_mobile(live_server, br
         assert page.locator('html').evaluate("el => el.classList.contains('dark')") is True
         page.set_viewport_size({'width': 1280, 'height': 900})
         assert page.locator('#stories-list').evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 3
-        assert 180 <= page.locator('#stories .shelf-cover').first.bounding_box()['width'] <= 220
+        assert 180 <= page.locator('#stories-block .shelf-cover').first.bounding_box()['width'] <= 220
         page.locator('#story-button-4').click()
         expect(panel).to_have_class('shelf-expanded')
         assert panel.locator('.shelf-recommendation').inner_text() == sample[3]['recommendation']
@@ -744,7 +752,7 @@ def test_stories_gallery_mixed_order_expansion_themes_and_mobile(live_server, br
         expect(panel).to_have_class('shelf-expanded')
         assert panel.is_visible()
         assert panel.locator('h3').inner_text() == '电视剧'
-        assert page.locator('#stories .shelf-card-button[aria-expanded=true]').count() == 1
+        assert page.locator('#stories-block .shelf-card-button[aria-expanded=true]').count() == 1
         assert not panel.evaluate('el => el.inert')
         assert panel.evaluate('el => el.style.height') == ''
         page.emulate_media(reduced_motion='reduce')
@@ -763,16 +771,16 @@ def test_stories_empty_failure_and_legacy_redirect(live_server, browser):
     page.route('**/data/stories.json*', lambda route: route.fulfill(status=500, body='failed'))
     try:
         page.goto(live_server + '/index.html', wait_until='domcontentloaded')
-        assert page.locator('#stories').is_hidden()
-        assert page.locator('#stories-nav').is_hidden()
+        assert page.locator('#stories-block').is_hidden()
+        assert page.locator('nav a[href="#favorites"]').is_visible()
         # Isolate the redirect from requests still loading on the previous page.
         page.close()
         page = browser.new_page()
         page.route('**/data/stories.json*', lambda route: route.fulfill(json=[]))
         page.goto(live_server + '/shelf.html', wait_until='domcontentloaded')
         page.wait_for_url('**/index.html#stories', wait_until='domcontentloaded')
-        assert page.locator('#stories').is_hidden()
-        assert page.locator('#stories-nav').is_hidden()
+        assert page.locator('#stories-block').is_hidden()
+        assert page.locator('nav a[href="#favorites"]').is_visible()
     finally:
         page.close()
 
