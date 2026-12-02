@@ -13,7 +13,7 @@ function renderFriends(data) {
 function renderMusic(data) {
   return data.map(function(m) {
     var cover = typeof m.cover === 'string' && /^images\/music\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp|gif)$/i.test(m.cover) ? m.cover : '';
-    return '<article class="shelf-card music-row" data-src="music/' + htmlEncode(m.filename) + '">' +
+    return '<article class="shelf-card music-row" data-src="music/' + htmlEncode(m.filename) + '" data-title="' + htmlEncode(m.title) + '" data-artist="' + htmlEncode(m.artist) + '">' +
       '<button type="button" class="shelf-card-button music-card-button">' +
       '<span class="shelf-cover music-cover"><span class="shelf-cover-placeholder">' + htmlEncode(m.title) + '</span>' +
       (cover ? '<img src="' + htmlEncode(cover) + '" alt="' + htmlEncode(m.title) + '封面" loading="lazy">' : '') +

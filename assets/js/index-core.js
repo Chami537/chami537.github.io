@@ -57,87 +57,92 @@ if (window.ResizeObserver) {
 }
 
 var player, curRow;
-var musicTimeHandler, musicEndHandler;
+var musicRows = [], musicRequest = 0, musicSeeking = false;
 
 function _fmtTime(sec) {
   if (!sec || !isFinite(sec)) return '0:00';
-  var m = Math.floor(sec / 60);
-  var s = Math.floor(sec % 60);
+  var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
   return m + ':' + (s < 10 ? '0' : '') + s;
 }
 
-function _resetMusicRow(row) {
-  if (!row) return;
-  row.classList.remove('playing', 'paused');
-  row.style.removeProperty('--progress');
+function _musicSync() {
+  var playing = curRow && !player.paused && !player.ended;
+  musicRows.forEach(function(row) {
+    var current = row === curRow;
+    row.classList.toggle('is-current', current);
+    row.classList.toggle('is-playing', current && playing);
+    row.classList.toggle('is-paused', current && !playing);
+    row.querySelector('.music-play').textContent = current && playing ? '❚❚' : '▶';
+  });
+  if (!curRow) return;
+  var index = musicRows.indexOf(curRow);
+  document.getElementById('mini-prev').disabled = index <= 0;
+  document.getElementById('mini-next').disabled = index >= musicRows.length - 1;
+  var toggle = document.getElementById('mini-toggle');
+  toggle.textContent = playing ? '❚❚' : '▶';
+  toggle.setAttribute('aria-label', playing ? '暂停' : '播放');
+  var duration = isFinite(player.duration) ? player.duration : 0;
+  var seek = document.getElementById('mini-seek');
+  seek.max = duration;
+  seek.disabled = !duration;
+  if (!musicSeeking) { seek.value = player.currentTime || 0; document.getElementById('mini-current').textContent = _fmtTime(player.currentTime); }
+  document.getElementById('mini-duration').textContent = _fmtTime(duration);
 }
 
-function _toggleMusicRow(row) {
-  if (player.paused) { player.play(); row.classList.remove('paused'); }
-  else { player.pause(); row.classList.add('paused'); }
-}
-
-function _playMusicRow(row) {
-  if (curRow) _resetMusicRow(curRow);
-  curRow = row;
-  row.classList.add('playing');
-  player.src = encodeURI(row.dataset.src);
-  player.play().catch(function() {
-    _resetMusicRow(curRow);
-    curRow = null;
+function _musicPlay() {
+  var request = ++musicRequest;
+  document.getElementById('mini-error').textContent = '';
+  var result = player.play();
+  if (result && result.catch) result.catch(function() {
+    if (request !== musicRequest) return;
+    document.getElementById('mini-error').textContent = '播放失败，请重试';
+    _musicSync();
   });
 }
 
-function _bindMusicRows(musicRows) {
-  musicRows.forEach(row => row.addEventListener('click', function(e) {
-    if (!row.dataset.src) return;
-    if (curRow === row && player.duration) {
-      var rect = row.getBoundingClientRect();
-      player.currentTime = (e.clientX - rect.left) / rect.width * player.duration;
-    }
-    if (curRow === row) _toggleMusicRow(row);
-    else _playMusicRow(row);
-  }));
-}
-
-function _bindMusicProgress() {
-  musicTimeHandler = function() {
-    if (curRow && player.duration) {
-      var pct = (player.currentTime / player.duration * 100).toFixed(2);
-      curRow.style.setProperty('--progress', pct + '%');
-      var t = curRow.querySelector('.time');
-      if (t) t.textContent = _fmtTime(player.currentTime) + ' / ' + _fmtTime(player.duration);
-    }
-  };
-}
-
-function _bindMusicEnded(musicRows) {
-  musicEndHandler = function() {
-    if (curRow) { _resetMusicRow(curRow); var t = curRow.querySelector('.time'); if (t) t.textContent = ''; }
-    var idx = Array.prototype.indexOf.call(musicRows, curRow);
-    curRow = null;
-    if (idx >= 0 && idx + 1 < musicRows.length) {
-      musicRows[idx + 1].click();
-    }
-  };
+function _musicSelect(row) {
+  if (!row || !row.dataset.src) return;
+  ++musicRequest;
+  curRow = row;
+  player.src = encodeURI(row.dataset.src);
+  document.getElementById('mini-player').hidden = false;
+  document.body.classList.add('music-player-visible');
+  document.getElementById('mini-title').textContent = row.dataset.title;
+  document.getElementById('mini-artist').textContent = row.dataset.artist;
+  var cover = document.getElementById('mini-cover-img'), source = row.querySelector('.music-cover img');
+  cover.hidden = true;
+  if (source) { cover.src = source.src; cover.hidden = false; }
+  _musicSync();
+  _musicPlay();
 }
 
 function initMusicPlayer() {
   player = document.getElementById('player');
   if (!player) return;
-  curRow = null;
-  if (musicTimeHandler) player.removeEventListener('timeupdate', musicTimeHandler);
-  if (musicEndHandler) player.removeEventListener('ended', musicEndHandler);
+  musicRows = Array.from(document.querySelectorAll('.music-row'));
   document.querySelectorAll('.music-cover img').forEach(function(img) {
     if (img.complete && !img.naturalWidth) img.remove();
     else img.addEventListener('error', function() { img.remove(); });
   });
-  var musicRows = document.querySelectorAll('.music-row');
-  _bindMusicRows(musicRows);
-  _bindMusicProgress();
-  _bindMusicEnded(musicRows);
-  player.addEventListener('timeupdate', musicTimeHandler);
-  player.addEventListener('ended', musicEndHandler);
+  musicRows.forEach(function(row) { row.addEventListener('click', function() {
+    if (row !== curRow) _musicSelect(row);
+    else if (player.paused) _musicPlay();
+    else { ++musicRequest; player.pause(); }
+  }); });
+  ['play', 'pause', 'loadedmetadata', 'timeupdate'].forEach(function(event) { player.addEventListener(event, _musicSync); });
+  player.addEventListener('ended', function() {
+    var next = musicRows.indexOf(curRow) + 1;
+    if (next < musicRows.length) _musicSelect(musicRows[next]);
+    else _musicSync();
+  });
+  player.addEventListener('error', function() { if (curRow) { document.getElementById('mini-error').textContent = '播放失败，请重试'; _musicSync(); } });
+  document.getElementById('mini-cover-img').addEventListener('error', function() { this.hidden = true; });
+  document.getElementById('mini-toggle').addEventListener('click', function() { if (player.paused) _musicPlay(); else { ++musicRequest; player.pause(); } });
+  document.getElementById('mini-prev').addEventListener('click', function() { _musicSelect(musicRows[musicRows.indexOf(curRow) - 1]); });
+  document.getElementById('mini-next').addEventListener('click', function() { _musicSelect(musicRows[musicRows.indexOf(curRow) + 1]); });
+  var seek = document.getElementById('mini-seek');
+  seek.addEventListener('input', function() { musicSeeking = true; document.getElementById('mini-current').textContent = _fmtTime(Number(seek.value)); });
+  seek.addEventListener('change', function() { player.currentTime = Number(seek.value); musicSeeking = false; _musicSync(); });
 }
 
 // ═══════════════════════════════════
