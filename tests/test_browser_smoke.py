@@ -813,3 +813,37 @@ def test_admin_essay_visibility_form_roundtrip(live_server, browser):
         assert page.locator('#essay-visible').input_value() == 'true'
     finally:
         page.close()
+
+
+def test_admin_experience_editor_roundtrip(live_server, browser):
+    page = browser.new_page()
+    entries = [{'period': '2026', 'title': 'Engineer', 'org': 'Example', 'description': 'Work'}]
+    writes = []
+
+    def handle_experience(route):
+        if route.request.method == 'PUT':
+            writes.append(route.request.post_data_json)
+            route.fulfill(json={'status': 'updated'})
+        else:
+            route.fulfill(json=entries)
+
+    page.route('**/api/experience', handle_experience)
+    try:
+        page.goto(live_server + '/', wait_until='domcontentloaded')
+        page.locator('.tab-btn[data-tab="experience"]').click()
+        card = page.locator('#experience-list .card')
+        card.first.locator('input').nth(1).wait_for()
+        assert card.count() == 1
+        card.first.locator('input').nth(1).fill('Designer')
+        page.locator('#tab-experience button', has_text='添加经历').click()
+        assert card.count() == 2
+        card.nth(1).locator('input').first.fill('2027')
+        page.locator('#tab-experience button', has_text='保存').click()
+        page.locator(".toast-ok", has_text="经历已保存").wait_for()
+        assert writes == [[{**entries[0], 'title': 'Designer'},
+                           {'period': '2027', 'title': '', 'org': '', 'description': ''}]]
+        card.first.get_by_text('删除').click()
+        assert card.count() == 1
+        assert card.first.locator('input').first.input_value() == '2027'
+    finally:
+        page.close()
