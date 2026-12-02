@@ -128,6 +128,10 @@ function initMusicPlayer() {
   curRow = null;
   if (musicTimeHandler) player.removeEventListener('timeupdate', musicTimeHandler);
   if (musicEndHandler) player.removeEventListener('ended', musicEndHandler);
+  document.querySelectorAll('.music-cover img').forEach(function(img) {
+    if (img.complete && !img.naturalWidth) img.remove();
+    else img.addEventListener('error', function() { img.remove(); });
+  });
   var musicRows = document.querySelectorAll('.music-row');
   _bindMusicRows(musicRows);
   _bindMusicProgress();

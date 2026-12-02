@@ -38,3 +38,10 @@
   .shelf-expanded-heading { gap: 12px; }
   .shelf-expanded h3 { font-size: 16px; }
 }
+
+/* Music cards share the shelf grid but use square artwork. */
+#music-list .music-row { display: block; padding: 0; border: 0; background: none; }
+.music-cover { aspect-ratio: 1; }
+.music-cover img { object-fit: cover; }
+.music-play { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.35); color: white; font-size: 30px; opacity: 0; transition: opacity .2s; }
+.music-card-button:hover .music-play, .music-card-button:focus-visible .music-play, .music-row.playing .music-play { opacity: 1; }

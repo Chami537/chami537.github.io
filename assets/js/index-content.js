@@ -11,22 +11,16 @@ function renderFriends(data) {
 }
 
 function renderMusic(data) {
-  const themes = [
-    ['rgba(255,77,77,0.10)', '#ff4d4d'],
-    ['rgba(0,102,255,0.10)', '#0066ff'],
-    ['rgba(255,184,0,0.10)', '#ffb800'],
-    ['rgba(0,200,83,0.10)', '#00c853'],
-    ['rgba(156,39,176,0.10)', '#9c27b0'],
-  ];
-  return data.map((m, i) => {
-    var num = String(i + 1).padStart(2, '0');
-    var t = themes[i % themes.length];
-    return '<div class="music-row" data-src="music/' + htmlEncode(m.filename) + '" style="--theme:' + t[0] + ';--idx-color:' + t[1] + '">' +
-      '<span class="idx">' + num + '</span>' +
-      '<span class="info"><span class="title">' + htmlEncode(m.title) + '</span>' +
-      '<span class="artist">' + htmlEncode(m.artist) + '</span></span>' +
-      '<span class="time"></span>' +
-      '</div>';
+  return data.map(function(m) {
+    var cover = typeof m.cover === 'string' && /^images\/music\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp|gif)$/i.test(m.cover) ? m.cover : '';
+    return '<article class="shelf-card music-row" data-src="music/' + htmlEncode(m.filename) + '">' +
+      '<button type="button" class="shelf-card-button music-card-button">' +
+      '<span class="shelf-cover music-cover"><span class="shelf-cover-placeholder">' + htmlEncode(m.title) + '</span>' +
+      (cover ? '<img src="' + htmlEncode(cover) + '" alt="' + htmlEncode(m.title) + '封面" loading="lazy">' : '') +
+      '<span class="music-play" aria-hidden="true">▶</span></span>' +
+      '<span class="shelf-title title">' + htmlEncode(m.title) + '</span>' +
+      '<span class="shelf-excerpt artist">' + htmlEncode([m.artist, m.album].filter(Boolean).join(' · ')) + '</span>' +
+      '<span class="time"></span></button></article>';
   }).join('');
 }
 
