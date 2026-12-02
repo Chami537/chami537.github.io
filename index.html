@@ -49,8 +49,7 @@
       <a href="#stack">Stack</a>
       <a href="#essays">Essays</a>
       <a href="#photos">Photos</a>
-      <a href="#stories" id="stories-nav" hidden>Stories</a>
-      <a href="#music">Music</a>
+      <a href="#favorites">Favorites</a>
       <a href="#contact">Contact</a>
     </div>
     <button class="theme-btn" onclick="toggleTheme()" title="切换主题" id="theme-btn">🌙</button>
@@ -120,15 +119,18 @@
     <div id="photo-map-container"></div>
   </section>
 
-  <section id="stories" hidden>
-    <div class="section-tag blue">STORIES</div>
-    <div class="shelf-heading"><h2>留下来的故事</h2></div>
+  <section id="favorites">
+    <div class="section-tag blue">FAVORITES</div>
+    <h2>喜欢的</h2>
+    <span id="stories"></span>
+    <div id="stories-block" hidden>
+    <div class="shelf-heading"><h3>故事 Stories</h3></div>
     <p class="shelf-intro">看过的故事很多，这些留了下来。</p>
     <div class="shelf-grid" id="stories-list"></div>
-  </section>
-
-  <section id="music">
-    <div class="section-tag indigo">LISTENING</div>
+    </div>
+    <span id="music"></span>
+    <div id="music-block">
+    <h3>音乐 Music</h3>
     <div class="music-list skeleton-loading" id="music-list">
       <div class="music-row" data-src="music/AYANE - ごめんね.mp3"><span class="idx">01</span><span class="title">ごめんね</span><span class="artist">AYANE</span></div>
       <div class="music-row" data-src="music/The Beatles - Let It Be (Remastered).mp3"><span class="idx">02</span><span class="title">Let It Be (Remastered)</span><span class="artist">The Beatles</span></div>
@@ -137,6 +139,7 @@
       <div class="music-row" data-src="music/宇多田ヒカル - This One (Crying Like A Child).mp3"><span class="idx">05</span><span class="title">This One (Crying Like A Child)</span><span class="artist">宇多田ヒカル</span></div>
     </div>
     <audio id="player" preload="none"></audio>
+    </div>
   </section>
 
   <section id="contact">

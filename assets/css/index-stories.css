@@ -1,6 +1,6 @@
 /* Personal gallery: covers above titles, with one shared reading area per row. */
 [hidden] { display: none !important; }
-#stories, #stories * { font-family: 'Noto Serif SC', 'Songti SC', STSong, SimSun, serif; }
+#stories-block, #stories-block * { font-family: 'Noto Serif SC', 'Songti SC', STSong, SimSun, serif; }
 .shelf-heading h2 { font-size: 30px; margin: 0; }
 .shelf-intro { color: var(--muted); line-height: 1.8; margin: 16px 0 36px; }
 .shelf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 52px; max-width: 820px; align-items: start; }

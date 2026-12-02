@@ -246,7 +246,7 @@ section[id]:last-of-type { border-bottom: none; }
   font-size: 13px;
   text-align: center;
 }
-#music { padding: 160px 0 120px; }
+#favorites { padding: 160px 0 120px; }
 #essays { padding: 100px 0 120px; }
 #contact { padding: 100px 0 120px; }
 .section-tag {

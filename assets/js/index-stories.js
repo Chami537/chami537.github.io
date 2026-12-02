@@ -169,7 +169,7 @@ window.StoriesShelf = (function() {
     return items.filter(function(item) { return item && Number.isSafeInteger(item.id) && item.id > 0; });
   }
   async function initHome() {
-    var section = document.getElementById('stories');
+    var section = document.getElementById('stories-block');
     if (!section) return;
     try {
       var items = await load();
@@ -184,10 +184,8 @@ window.StoriesShelf = (function() {
       }
       render(document.getElementById('stories-list'), items, essays);
       section.hidden = items.length === 0;
-      document.getElementById('stories-nav').hidden = items.length === 0;
     } catch (_) {
       section.hidden = true;
-      document.getElementById('stories-nav').hidden = true;
     }
   }
   document.addEventListener('DOMContentLoaded', initHome);
