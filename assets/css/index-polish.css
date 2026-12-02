@@ -57,7 +57,6 @@ html.dark .work-card:hover { background: #222; }
 html.dark .work-card .num { color: #333; }
 html.dark .progress { background: rgba(255,255,255,0.3); }
 html.dark .essay-row:hover { background: rgba(255,184,0,0.08); }
-html.dark .music-row:hover { background: rgba(255,255,255,0.03); }
 
 html.dark .contact-row:hover { background: rgba(156,39,176,0.08); }
 html.dark .hero h1 mark { color: #1a1a1c; }
@@ -183,11 +182,6 @@ html.dark .hero h1 mark { color: #1a1a1c; }
   .essay-meta   { font-size: 11px; white-space: nowrap; text-align: right; line-height: 1.35; max-width: none; }
   .essay-arr    { line-height: 1; }
 
-  /* Music */
-  .music-row { padding: 16px 0; gap: 14px; grid-template-columns: 28px 1fr auto; }
-  .music-row .title  { font-size: 15px; }
-  .music-row .artist { font-size: 12px; }
-  .music-row .idx    { font-size: 12px; }
 
   /* Contact */
   .contact-row { padding: 16px 0; }

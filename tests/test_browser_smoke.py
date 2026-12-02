@@ -847,3 +847,49 @@ def test_admin_experience_editor_roundtrip(live_server, browser):
         assert card.first.locator('input').first.input_value() == '2027'
     finally:
         page.close()
+
+
+def test_music_cards_player_and_fallbacks(live_server, browser):
+    from playwright.sync_api import expect
+
+    page = browser.new_page(viewport={'width': 1200, 'height': 800})
+    try:
+        page.goto(live_server + '/index.html', wait_until='domcontentloaded')
+        cards = page.locator('#music-list .music-row')
+        expect(cards).to_have_count(5)
+        expect(page.locator('#music-list img')).to_have_count(5)
+        assert page.locator('#music-list').evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 3
+        expect(page.locator('#mini-player')).to_be_hidden()
+        cards.first.locator('button').click()
+        expect(page.locator('#mini-player')).to_be_visible()
+        expect(cards.first).to_have_class(__import__('re').compile('is-playing'))
+        expect(page.locator('#mini-prev')).to_be_disabled()
+        expect(page.locator('#mini-seek')).to_be_enabled(timeout=10000)
+        page.locator('#mini-toggle').click()
+        expect(cards.first).to_have_class(__import__('re').compile('is-paused'))
+        page.locator('#mini-seek').evaluate("el => { el.value = 10; el.dispatchEvent(new Event('input', {bubbles:true})); }")
+        assert page.locator('#mini-current').inner_text() == '0:10'
+        page.locator('#mini-seek').evaluate("el => el.dispatchEvent(new Event('change', {bubbles:true}))")
+        assert page.locator('#player').evaluate('el => el.currentTime') == pytest.approx(10, abs=1)
+        page.locator('#mini-next').click()
+        expect(cards.nth(1)).to_have_class(__import__('re').compile('is-current'))
+        expect(page.locator('#mini-title')).to_have_text('Let It Be (Remastered)')
+        page.set_viewport_size({'width': 390, 'height': 844})
+        assert page.locator('#music-list').evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
+    finally:
+        page.close()
+
+    fallback = browser.new_page()
+    fallback.route('**/data/music.json*', lambda route: route.abort())
+    fallback.route('**/images/music/*.jpg', lambda route: route.abort())
+    try:
+        fallback.goto(live_server + '/index.html', wait_until='domcontentloaded')
+        cards = fallback.locator('#music-list .music-row')
+        expect(cards).to_have_count(5)
+        expect(cards.first.locator('.music-cover img')).to_have_count(0)
+        expect(cards.first.locator('.shelf-cover-placeholder')).to_be_visible()
+        cards.first.locator('button').click()
+        expect(fallback.locator('#mini-player')).to_be_visible()
+        expect(cards.first).to_have_class(__import__('re').compile('is-playing'))
+    finally:
+        fallback.close()

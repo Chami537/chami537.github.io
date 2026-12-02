@@ -127,24 +127,5 @@ html.dark .leaflet-popup { filter: none; }
   }
 }
 .leaflet-popup-content .popup-exif { color: #888; font-size: 10px; }
-.music-list { display: flex; flex-direction: column; }
-.music-row {
-  display: grid; grid-template-columns: 50px 1fr auto; gap: 20px; align-items: center;
-  padding: 20px 0; border-bottom: 1px solid var(--line); cursor: pointer;
-  position: relative; transition: padding-left .3s;
-  --progress: 0%;
-}
-.music-row { --theme: rgba(255,184,0,0.10); --idx-color: #ffb800; } /* fallback */
-.music-row:hover { padding-left: 24px; background: rgba(255,255,255,0.5); }
-.music-row.playing { background: linear-gradient(to right, var(--theme) var(--progress), transparent var(--progress)); }
-.music-row.playing:hover { background: linear-gradient(to right, var(--theme) var(--progress), transparent var(--progress)); }
-.music-row .idx { font-family: 'Lora', 'Inter', 'Noto Serif SC', serif; font-size: 13px; font-weight: 700; color: #ddd; transition: color .3s, transform .3s; display: inline-block; min-width: 28px; text-align: center; }
-.music-row.playing .idx { color: var(--idx-color); animation: pulse 0.8s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
-.music-row.paused .idx { animation-play-state: paused !important; }
-.music-row .info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.music-row .title { font-family: 'Lora', 'Inter', 'Noto Serif SC', serif; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.music-row .artist { font-family: 'Lora', 'Inter', 'Noto Serif SC', serif; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.music-row .time { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 12px; color: var(--muted); white-space: nowrap; min-width: 85px; text-align: right; font-variant-numeric: tabular-nums; }
 .stars { font-size: 11px; color: #ccc; }
 .stars::before { content: '· '; }

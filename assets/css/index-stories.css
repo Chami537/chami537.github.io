@@ -40,11 +40,10 @@
 }
 
 /* Music cards share the shelf grid but use square artwork. */
-#music-list .music-row { display: block; padding: 0; border: 0; background: none; }
 .music-cover { aspect-ratio: 1; }
 .music-cover img { object-fit: cover; }
 .music-play { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.35); color: white; font-size: 30px; opacity: 0; transition: opacity .2s; }
-.music-card-button:hover .music-play, .music-card-button:focus-visible .music-play, .music-row.playing .music-play { opacity: 1; }
+.music-card-button:hover .music-play, .music-card-button:focus-visible .music-play, .music-row.is-playing .music-play { opacity: 1; }
 
 .music-row.is-playing .music-play, .music-row.is-paused .music-play { opacity: 1; }
 .mini-player { position: fixed; z-index: 100; bottom: 0; left: 0; right: 0; display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: var(--bg); color: var(--fg); border-top: 1px solid var(--line); }
@@ -58,3 +57,15 @@
 .mini-progress { display: flex; align-items: center; gap: 8px; flex: 1; font-size: 12px; }
 .mini-progress input { flex: 1; min-width: 0; }
 @media (max-width: 600px) { .mini-player { flex-wrap: wrap; gap: 4px 12px; padding: 8px 16px; } .mini-info { flex: 1; } .mini-progress { flex-basis: 100%; } }
+
+.music-row .shelf-title, .music-row .shelf-excerpt, .mini-info strong, .mini-info span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.mini-player { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+body.music-player-visible { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+body.music-player-visible .support-fab { bottom: calc(100px + env(safe-area-inset-bottom)) !important; }
+html.dark .mini-player { background: var(--bg); border-color: var(--line); }
+@media (max-width: 600px) {
+  .mini-player { padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  body.music-player-visible { padding-bottom: calc(130px + env(safe-area-inset-bottom)); }
+  body.music-player-visible .support-fab { bottom: calc(130px + env(safe-area-inset-bottom)) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .music-play { transition: none; } }
