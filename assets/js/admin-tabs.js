@@ -8,6 +8,7 @@ var _adminScriptVersion = (function() {
 
 var _adminTabScripts = {
   work: ['admin-work.js'],
+  experience: ['admin-experience.js'],
   about: ['admin-about.js'],
   contact: ['admin-social.js'],
   friends: ['admin-social.js'],
@@ -81,6 +82,7 @@ async function _loadTab(name) {
   }
   if (name === 'dashboard') loadDashboard();
   if (name === 'work') loadWork();
+  if (name === 'experience') loadExperience();
   if (name === 'essays') window['essay' + 'Entry']();
   else clearInterval(window._autosaveInterval);
   if (name === 'photos') loadPhotos();

@@ -1,7 +1,7 @@
-from backend.routes import ai, about, contact, dashboard, essays, friends, git_api, health, music, photos, readme, stack, stories, tracks, work
+from backend.routes import ai, about, contact, dashboard, experience, essays, friends, git_api, health, music, photos, readme, stack, stories, tracks, work
 
 _BLUEPRINTS = (
-    ai.bp, about.bp, contact.bp, dashboard.bp, essays.bp, friends.bp,
+    ai.bp, about.bp, contact.bp, dashboard.bp, experience.bp, essays.bp, friends.bp,
     git_api.bp, health.bp, music.bp, photos.bp, readme.bp, stack.bp, stories.bp, tracks.bp, work.bp,
 )
 

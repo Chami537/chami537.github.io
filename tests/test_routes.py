@@ -1711,3 +1711,26 @@ def test_clear_password_restores_visibility(client, data_backup):
 
     # Cleanup
     client.delete(f'/api/essays/{slug}')
+
+
+def test_experience_auth_and_roundtrip(client_no_auth, tmp_path, monkeypatch):
+    from backend.app import app
+    from backend.storage import JsonStore
+    import backend.repositories as repositories
+
+    entries = [{'period': str(i), 'title': 'title', 'org': 'org', 'description': 'description'} for i in range(4)]
+    (tmp_path / 'experience.json').write_text(json.dumps(entries), encoding='utf-8')
+    monkeypatch.setattr(repositories, 'STORE', JsonStore(str(tmp_path)))
+    assert client_no_auth.get('/api/experience').status_code == 401
+    assert client_no_auth.put('/api/experience', json=entries).status_code == 401
+    app.config['TESTING'] = True
+    try:
+        assert client_no_auth.get('/api/experience').get_json() == entries
+        replacement = [{'period': '2026', 'title': 'Dev', 'org': 'Org', 'description': 'Text'}]
+        assert client_no_auth.put('/api/experience', json=replacement).status_code == 200
+        assert client_no_auth.get('/api/experience').get_json() == replacement
+        for bad in ({}, [None], [{'period': 'x'}], [{**replacement[0], 'org': 3}]):
+            assert client_no_auth.put('/api/experience', json=bad).status_code == 400
+        assert client_no_auth.get('/api/experience').get_json() == replacement
+    finally:
+        app.config['TESTING'] = False

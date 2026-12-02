@@ -43,6 +43,7 @@
   <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">Dashboard</button>
   <button class="tab-btn" data-tab="about" onclick="switchTab('about')">About</button>
   <button class="tab-btn" data-tab="work" onclick="switchTab('work')">Work</button>
+  <button class="tab-btn" data-tab="experience" onclick="switchTab('experience')">Experience</button>
   <button class="tab-btn" data-tab="essays" onclick="switchTab('essays')">Essays</button>
   <button class="tab-btn" data-tab="photos" onclick="switchTab('photos')">Photos</button>
   <button class="tab-btn" data-tab="contact" onclick="switchTab('contact')">Contact</button>
@@ -146,6 +147,15 @@
         <button class="btn btn-primary" onclick="saveAbout()">保存</button>
         <button class="btn" onclick="aiImproveAbout()">AI 优化简介</button>
       </div>
+    </div>
+  </div>
+
+  <div id="tab-experience" class="tab-panel">
+    <h2>Experience 经历</h2>
+    <div id="experience-list"></div>
+    <div class="form-actions">
+      <button class="btn" onclick="addExperience()">添加经历</button>
+      <button class="btn btn-primary" onclick="saveExperience()">保存</button>
     </div>
   </div>
 
@@ -625,6 +635,7 @@
 <script defer src="assets/js/code-rendering.js?v=2f26a14d36de305b"></script>
 <script defer src="assets/js/admin-editor-rendering.js?v=92c69d074f853789"></script>
 <script defer src="assets/js/admin-git.js?v=5c6df0a307962f6a"></script>
+<script type="text/plain" data-lazy-src="assets/js/admin-experience.js"></script>
 <script type="text/plain" data-lazy-src="assets/js/admin-work.js?v=bf012f80a7f25667"></script>
 <script type="text/plain" data-lazy-src="assets/js/admin-social.js?v=fdaef441ee34a373"></script>
 <script type="text/plain" data-lazy-src="assets/js/admin-stories.js?v=19e23b73147400b6"></script>
