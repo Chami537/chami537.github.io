@@ -33,7 +33,7 @@ app.config['TRUSTED_ORIGINS'] = tuple(
 )
 
 _PUBLIC_DATA_FILES = frozenset({
-    'about.json', 'contact.json', 'essays_public.json', 'friends.json',
+    'about.json', 'contact.json', 'essays_public.json', 'experience.json', 'friends.json',
     'music.json', 'photos.json', 'photo_stories.json', 'stack.json',
     'tracks.json', 'work.json', 'giscus.css', 'giscus-dark.css',
     'support.json', 'stories.json',

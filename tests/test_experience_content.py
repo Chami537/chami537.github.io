@@ -37,3 +37,15 @@ def test_new_projects_have_repository_identifiers():
     projects = {entry['title']: entry for entry in load_data('work.json')}
     for name in ('meeting-assistant', 'summary-citation-check', 'multi-agent-core'):
         assert projects[name]['repo'] == 'Chami537/' + name
+
+
+def test_local_preview_serves_experience_and_homepage_navigation():
+    from backend.app import app
+
+    with app.test_client() as client:
+        response = client.get('/data/experience.json')
+        assert response.status_code == 200
+        assert response.get_json() == load_data('experience.json')
+        homepage = client.get('/index.html')
+        assert homepage.status_code == 200
+        assert re.search(r'<a\s+[^>]*href=["\']#experience["\']', homepage.get_data(as_text=True))

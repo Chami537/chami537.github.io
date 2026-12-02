@@ -18,6 +18,7 @@ _DATA_TYPES = {
     'about.json': dict,
     'contact.json': list,
     'essays.json': list,
+    'experience.json': list,
     'friends.json': list,
     'music.json': list,
     'photos.json': list,
