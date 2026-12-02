@@ -254,7 +254,8 @@ def test_public_homepage_shell_loads_essay_surface(live_server, browser):
         page.goto(live_server + '/index.html', wait_until='domcontentloaded')
         expect(page.locator('#work-container')).to_have_attribute('aria-busy', 'false')
         assert page.locator('#essays-list').count() == 1
-        assert page.locator('#work-container .num').all_text_contents() == ['01', '02', '03']
+        work = json.loads((ROOT / 'data' / 'work.json').read_text(encoding='utf-8'))
+        assert page.locator('#work-container .num').all_text_contents() == [f'{i:02d}' for i in range(1, len(work) + 1)]
         assert page.locator('script[src*="index-essays.js"]').count() == 1
         assert page.evaluate("safeExternalUrl('javascript:alert(1)')") == ''
         assert 'href=' not in page.evaluate("renderContact([{label:'X',handle:'Y',url:'javascript:alert(1)'}])")
