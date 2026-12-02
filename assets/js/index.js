@@ -101,6 +101,19 @@ document.addEventListener('DOMContentLoaded', function() {
     if (workContainer) workContainer.setAttribute('aria-busy', 'false');
   });
 
+  // Experience
+  fetchJsonWithTimeout(dataUrl('data/experience.json')).then(function(experience) {
+    var el = document.getElementById('experience-container');
+    if (Array.isArray(experience)) {
+      el.innerHTML = experience.length ? renderExperience(experience) : '<p class="section-loading">暂无经历</p>';
+    }
+  }).catch(function() {
+    // Keep static fallback content.
+  }).finally(function() {
+    var el = _clearSkeleton('experience-container');
+    if (el) el.setAttribute('aria-busy', 'false');
+  });
+
   // Stack
   fetchJsonWithTimeout(dataUrl('data/stack.json')).then(function(stack) {
     var el = document.getElementById('stack-cloud');

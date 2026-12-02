@@ -38,3 +38,13 @@
 .work-card:nth-child(5n+3) .line-tag::before { background: var(--c3); }
 .work-card:nth-child(5n+4) .line-tag::before { background: var(--c4); }
 .work-card:nth-child(5n) .line-tag::before { background: var(--c5); }
+
+/* Experience */
+.experience-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.experience-row:first-child { border-top: 1px solid var(--line); }
+.experience-period { color: var(--muted); font-size: 13px; }
+.experience-row h3 { font-size: 18px; margin: 0 0 8px; overflow-wrap: anywhere; }
+.experience-row p { color: var(--muted); font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+@media (max-width: 768px) {
+  .experience-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}

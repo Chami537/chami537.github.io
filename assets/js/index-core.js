@@ -244,3 +244,11 @@ function renderWork(data) {
       '</' + tag + '>';
   }).join('');
 }
+
+function renderExperience(data) {
+  return data.map(function(item) {
+    return '<article class="experience-row"><div class="experience-period">' + htmlEncode(item.period) +
+      '</div><div><h3>' + htmlEncode(item.title) + ' · ' + htmlEncode(item.org) +
+      '</h3><p>' + htmlEncode(item.description) + '</p></div></article>';
+  }).join('');
+}
