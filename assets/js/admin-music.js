@@ -38,7 +38,7 @@ function autoFillMusic() {
 
 function showMusicForm() {
   showEntryForm({ formId: 'music-form', editId: 'music-edit-id', title: '添加曲目',
-    fields: ['music-file','music-title','music-artist','music-filename'] });
+    fields: ['music-file','music-title','music-artist','music-album','music-cover','music-filename'] });
 }
 
 
@@ -53,6 +53,8 @@ async function editMusic(id) {  var form = document.getElementById('music-form')
   document.getElementById('music-title').value = m.title;
   document.getElementById('music-artist').value = m.artist;
   document.getElementById('music-filename').value = m.filename;
+  document.getElementById('music-album').value = m.album || '';
+  document.getElementById('music-cover').value = m.cover || '';
   document.getElementById('music-form-title').textContent = '编辑曲目';
   form.style.display = 'block';
   form.scrollIntoView({ behavior: 'smooth' });
@@ -88,6 +90,8 @@ function _musicFormItem(uploadResult) {
   return {
     title: document.getElementById('music-title').value,
     artist: document.getElementById('music-artist').value,
+    album: document.getElementById('music-album').value,
+    cover: document.getElementById('music-cover').value,
     filename: uploadResult ? uploadResult.filename : document.getElementById('music-filename').value,
   };
 }
