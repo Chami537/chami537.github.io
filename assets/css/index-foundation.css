@@ -12,6 +12,7 @@
   --c5: #9c27b0; /* purple */
   --c6: #ff6d00; /* orange */
   --c7: #4b0082; /* indigo */
+  --cyan: #00bcd4;
   --line: #e0dcd5;
   --muted: #666;
 }
@@ -258,6 +259,7 @@ section[id]:last-of-type { border-bottom: none; }
 .section-tag.red { color: var(--c1); border-color: var(--c1); }
 .section-tag.blue { color: var(--c2); border-color: var(--c2); }
 .section-tag.green { color: var(--c4); border-color: var(--c4); }
+.section-tag.cyan { color: var(--cyan); border-color: var(--cyan); }
 .section-tag.yellow { color: var(--c3); border-color: var(--c3); }
 .section-tag.purple { color: var(--c5); border-color: var(--c5); }
 .section-tag.orange { color: var(--c6); border-color: var(--c6); }
