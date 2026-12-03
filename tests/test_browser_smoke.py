@@ -943,7 +943,9 @@ def test_admin_music_album_cover_roundtrip(live_server, browser):
         else:
             route.fulfill(json=[entry])
     page = browser.new_page()
-    page.route('**/api/music**', music_api)
+    # Playwright 1.52 requires a slash-delimited glob for item endpoints.
+    page.route('**/api/music', music_api)
+    page.route('**/api/music/*', music_api)
     try:
         page.goto(live_server + '/', wait_until='domcontentloaded')
         page.locator('.tab-btn[data-tab="music"]').click()
