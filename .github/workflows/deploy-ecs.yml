@@ -1,0 +1,47 @@
+name: Deploy to ECS (chami537.xyz)
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-ecs
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build static site
+        run: python manage.py build
+
+      - name: Setup deploy key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.ECS_DEPLOY_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H 47.115.135.72 >> ~/.ssh/known_hosts
+
+      - name: Rsync to ECS
+        run: |
+          rsync -az --delete \
+            --exclude=.git --exclude=.github \
+            --exclude=backend --exclude=templates --exclude=tests \
+            --exclude=tools --exclude=docs --exclude=md \
+            --exclude=__pycache__ \
+            --exclude=manage.py --exclude=manage.bat \
+            --exclude=requirements.txt --exclude=README.md \
+            -e "ssh -i ~/.ssh/deploy_key" \
+            ./ rinat@47.115.135.72:/home/rinat/sites/chami537.xyz/
