@@ -9,7 +9,8 @@
       "Python",
       "FastAPI",
       "vLLM"
-    ]
+    ],
+    "stars": 0
   },
   {
     "id": 8,
@@ -20,7 +21,8 @@
     "tags": [
       "Python",
       "LLM"
-    ]
+    ],
+    "stars": 0
   },
   {
     "id": 2,
@@ -44,7 +46,8 @@
     "tags": [
       "Multi-Agent",
       "Protocol"
-    ]
+    ],
+    "stars": 0
   },
   {
     "id": 3,
@@ -56,7 +59,7 @@
       "AI Skill",
       "人生发展"
     ],
-    "stars": 201
+    "stars": 202
   },
   {
     "id": 6,
