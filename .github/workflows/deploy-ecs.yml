@@ -39,7 +39,7 @@ jobs:
           rsync -az --delete \
             --exclude=.git --exclude=.github \
             --exclude=backend --exclude=templates --exclude=tests \
-            --exclude=tools --exclude=docs --exclude=md \
+            --exclude=tools --exclude=docs --exclude=/md \
             --exclude=__pycache__ \
             --exclude=manage.py --exclude=manage.bat \
             --exclude=requirements.txt --exclude=README.md \
