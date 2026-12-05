@@ -142,7 +142,7 @@ window.StoriesShelf = (function() {
       });
       if (essay && /^[a-z0-9-]+$/.test(essay.slug)) {
         var link = node('a', 'shelf-essay', '读我的感想 →');
-        link.href = 'essays/' + essay.slug + '.html';
+        link.href = 'essays/' + essay.slug;
         panel.appendChild(link);
       }
       placePanel();

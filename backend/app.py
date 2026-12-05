@@ -122,6 +122,10 @@ def serve_index():
 
 @app.route('/essays/<path:filename>')
 def serve_essay(filename):
+    # Clean URLs: /essays/<slug> resolves to the generated <slug>.html file.
+    if not os.path.isfile(os.path.join(ESSAYS_DIR, filename)) \
+            and os.path.isfile(os.path.join(ESSAYS_DIR, filename + '.html')):
+        filename += '.html'
     return send_from_directory(ESSAYS_DIR, filename, max_age=300)
 
 

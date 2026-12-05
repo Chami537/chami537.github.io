@@ -165,7 +165,7 @@ function _filteredEssayData() {
 
 function _essayRowHtml(e) {
   var tagParam = '?tag=' + encodeURIComponent(_essayTopicFilter || _essayTypeFilter || _essayPrimaryFilter || '置顶');
-  return '<a class="essay-row" href="essays/' + htmlEncode(e.slug) + '.html' + tagParam + '">' +
+  return '<a class="essay-row" href="essays/' + htmlEncode(e.slug) + tagParam + '">' +
     '<div class="essay-left"><span class="essay-title">' + htmlEncode(e.title) +
     (e.password_protected ? ' <span class="essay-lock" title="需要密码">🔒</span>' : '') + '</span>' +
     (e.excerpt ? '<span class="essay-excerpt">' + htmlEncode(e.excerpt) + '</span>' : '') +

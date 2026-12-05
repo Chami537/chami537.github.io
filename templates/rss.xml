@@ -9,10 +9,10 @@
 {% for e in essays %}
     <item>
       <title>{{ e.title | e }}</title>
-      <link>https://chami537.github.io/essays/{{ e.slug | e }}.html</link>
+      <link>https://chami537.github.io/essays/{{ e.slug | e }}</link>
       <description>{{ e.excerpt | e }}</description>
       <pubDate>{{ e.pub_date }}</pubDate>
-      <guid>https://chami537.github.io/essays/{{ e.slug | e }}.html</guid>
+      <guid>https://chami537.github.io/essays/{{ e.slug | e }}</guid>
     </item>
 {% endfor %}
   </channel>

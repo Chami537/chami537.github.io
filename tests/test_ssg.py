@@ -851,7 +851,7 @@ def test_rss_keeps_newest_twenty_before_truncating(tmp_path, monkeypatch):
     monkeypatch.setattr(ssg, 'BASE_DIR', str(tmp_path))
     ssg._generate_rss(essays)
     links = [item.findtext('link') for item in ElementTree.parse(tmp_path / 'rss.xml').findall('channel/item')]
-    assert links == [f'https://chami537.github.io/essays/{slug}.html' for slug in expected]
+    assert links == [f'https://chami537.github.io/essays/{slug}' for slug in expected]
 
 
 # ── Encryption full-chain (HMAC v2 / Fernet) ──

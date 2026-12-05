@@ -78,7 +78,7 @@ def _recent_items(essays, stories):
             'type': 'essay',
             'title': essay.get('title', ''),
             'date': essay.get('date', ''),
-            'url': '/essays/' + essay.get('slug', '') + '.html',
+            'url': '/essays/' + essay.get('slug', ''),
             '_date': _date_key(essay.get('date')),
         }
         for essay in essays

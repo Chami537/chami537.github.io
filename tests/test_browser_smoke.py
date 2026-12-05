@@ -574,7 +574,7 @@ def test_archive_navigation_shows_essay_toc_on_desktop(live_server, browser):
         # so the test doesn't break when essays are added/removed/renamed.
         essay_link = page.locator('.archive-row').first
         essay_href = essay_link.get_attribute('href')
-        assert essay_href and essay_href.startswith('essays/') and essay_href.endswith('.html')
+        assert essay_href and essay_href.startswith('essays/') and not essay_href.endswith('.html')
         essay_link.click()
         page.wait_for_url(f'**/{essay_href}')
         page.wait_for_function("document.querySelectorAll('#essay-toc-list a').length > 0")
@@ -697,7 +697,7 @@ def test_stories_gallery_mixed_order_expansion_themes_and_mobile(live_server, br
         assert panel.is_visible()
         assert panel.locator('.shelf-recommendation p').all_text_contents() == sample[0]['recommendation'].split('\n\n')
         assert '我的评分 4.5 / 5' in panel.inner_text()
-        assert panel.locator('.shelf-essay').get_attribute('href') == 'essays/open.html'
+        assert panel.locator('.shelf-essay').get_attribute('href') == 'essays/open'
         assert panel.bounding_box()['y'] < page.locator('#story-3').bounding_box()['y']
         cover = page.locator('#story-1 .shelf-cover').bounding_box()
         assert panel.bounding_box()['y'] >= cover['y'] + cover['height']

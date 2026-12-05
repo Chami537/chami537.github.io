@@ -14,7 +14,7 @@
   </url>
 {% for e in essays %}
   <url>
-    <loc>https://chami537.github.io/essays/{{ e.slug | e }}.html</loc>
+    <loc>https://chami537.github.io/essays/{{ e.slug | e }}</loc>
     <lastmod>{{ e.lastmod }}</lastmod>
     <priority>0.7</priority>
   </url>
