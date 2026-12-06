@@ -43,7 +43,7 @@ def photo_dimensions(image_dir, filename):
 def local_image_path(url, base_dir):
     """Resolve public image URLs without network access or escaping images/."""
     parsed = urlsplit(url)
-    if parsed.netloc and parsed.netloc != 'chami537.github.io':
+    if parsed.netloc and parsed.netloc not in ('chami537.github.io', 'chami537.xyz'):
         return None
     if parsed.scheme and parsed.scheme not in ('http', 'https'):
         return None

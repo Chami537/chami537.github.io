@@ -3,7 +3,7 @@
 // Sync Giscus theme with dark mode
 function syncGiscusTheme() {
   var isDark = document.documentElement.classList.contains('dark');
-  var theme = isDark ? 'https://chami537.github.io/data/giscus-dark.css' : 'https://chami537.github.io/data/giscus.css';
+  var theme = isDark ? 'https://chami537.xyz/data/giscus-dark.css' : 'https://chami537.xyz/data/giscus.css';
   var frame = document.querySelector('.giscus-frame');
   if (frame) {
     frame.contentWindow.postMessage(

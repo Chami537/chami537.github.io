@@ -20,8 +20,8 @@
     gs.setAttribute('data-emit-metadata', '0');
     gs.setAttribute('data-input-position', 'top');
     gs.setAttribute('data-theme', document.documentElement.classList.contains('dark')
-      ? 'https://chami537.github.io/data/giscus-dark.css'
-      : 'https://chami537.github.io/data/giscus.css');
+      ? 'https://chami537.xyz/data/giscus-dark.css'
+      : 'https://chami537.xyz/data/giscus.css');
     gs.setAttribute('data-lang', 'zh-CN');
     gs.crossOrigin = 'anonymous';
     gs.async = true;

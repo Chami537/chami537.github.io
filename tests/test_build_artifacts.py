@@ -32,7 +32,7 @@ def test_stories_live_on_homepage_and_legacy_page_redirects():
     import json
     _assert_artifact('shelf.html', '<title>留下来的故事 — Chami</title>')
     _assert_artifact('shelf.html', 'content="0;url=index.html#stories"')
-    assert 'https://chami537.github.io/shelf.html' not in (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
+    assert 'https://chami537.xyz/shelf.html' not in (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
     _assert_artifact('index.html', 'id="stories-list"')
     assert isinstance(json.loads((ROOT / 'data/stories.json').read_text(encoding='utf-8')), list)
     for name in ('assets/js/index-stories.js', 'assets/css/index-stories.css'):

@@ -429,7 +429,7 @@ def test_sync_essay_html_without_password(tmp_path, monkeypatch):
 
     html = (essays_dir / 'test.html').read_text()
     assert 'id="essay-gate"' not in html
-    assert '<meta property="og:image" content="https://chami537.github.io/images/avatar.jpg">' in html
+    assert '<meta property="og:image" content="https://chami537.xyz/images/avatar.jpg">' in html
     assert 'essay-body' in html
     assert 'Hello World' in html
     assert '<del>deleted</del>' in html
@@ -613,7 +613,7 @@ def test_sync_essay_html_with_password(tmp_path, monkeypatch):
 
     html = (essays_dir / 'test.html').read_text()
     assert 'id="essay-gate"' in html
-    assert '<meta property="og:image" content="https://chami537.github.io/images/avatar.jpg">' in html
+    assert '<meta property="og:image" content="https://chami537.xyz/images/avatar.jpg">' in html
     assert '_encryptedBody' in html
     assert '此内容已隐藏' in html
     assert 'waitForEssayDependencies' in html
@@ -764,7 +764,7 @@ def test_sync_essay_html_encrypted_no_password_ci(tmp_path, monkeypatch):
     assert 'id="essay-gate"' in html         # gate must appear
     assert '_encryptedIsMd' in html          # flag for client-side MD rendering
     assert 'CI test' not in html             # plaintext must not appear
-    assert '<meta property="og:image" content="https://chami537.github.io/images/avatar.jpg">' in html
+    assert '<meta property="og:image" content="https://chami537.xyz/images/avatar.jpg">' in html
 
 
 @pytest.mark.parametrize('raw_md', ['', '   ', 'Text without images'])
@@ -773,7 +773,7 @@ def test_image_less_essay_body_uses_default_social_image(monkeypatch, raw_md):
 
     monkeypatch.setattr('backend.ssg.get_essay_password', lambda _: '')
     body = _prepare_essay_body('image-less', raw_md, '')
-    assert body['og_image'] == 'https://chami537.github.io/images/avatar.jpg'
+    assert body['og_image'] == 'https://chami537.xyz/images/avatar.jpg'
 
 
 # ── get_image_ext ──
@@ -851,7 +851,7 @@ def test_rss_keeps_newest_twenty_before_truncating(tmp_path, monkeypatch):
     monkeypatch.setattr(ssg, 'BASE_DIR', str(tmp_path))
     ssg._generate_rss(essays)
     links = [item.findtext('link') for item in ElementTree.parse(tmp_path / 'rss.xml').findall('channel/item')]
-    assert links == [f'https://chami537.github.io/essays/{slug}' for slug in expected]
+    assert links == [f'https://chami537.xyz/essays/{slug}' for slug in expected]
 
 
 # ── Encryption full-chain (HMAC v2 / Fernet) ──

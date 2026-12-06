@@ -30,7 +30,7 @@ from jinja2 import Environment, FileSystemLoader, meta
 _env = Environment(loader=FileSystemLoader(os.path.join(BASE_DIR, 'templates')))
 ESSAY_REPOSITORY = EssayRepository(STORE)
 ESSAY_SERVICE = EssayService(ESSAY_REPOSITORY)
-DEFAULT_OG_IMAGE = 'https://chami537.github.io/images/avatar.jpg'
+DEFAULT_OG_IMAGE = 'https://chami537.xyz/images/avatar.jpg'
 
 
 def load_json(name):
@@ -77,7 +77,7 @@ def _extract_first_image(md_text):
         url = m.group(1)
         if url.startswith('http'):
             return url
-        return 'https://chami537.github.io/' + url.lstrip('/')
+        return 'https://chami537.xyz/' + url.lstrip('/')
     return DEFAULT_OG_IMAGE
 
 
