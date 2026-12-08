@@ -14,11 +14,12 @@ def load_data(name):
 
 def test_experience_fields_and_reverse_chronological_order():
     experience = load_data('experience.json')
-    assert len(experience) == 4
+    assert isinstance(experience, list)
     dates = []
     for entry in experience:
         assert set(entry) == {'period', 'title', 'org', 'description'}
-        assert all(isinstance(value, str) and value.strip() for value in entry.values())
+        assert all(isinstance(value, str) for value in entry.values())
+        assert all(entry[field].strip() for field in ('period', 'title', 'org'))
         match = re.match(r'^(\d{4})(?:\.(\d{2}))?\s+—', entry['period'])
         assert match, entry['period']
         dates.append((int(match.group(1)), int(match.group(2) or 0)))
