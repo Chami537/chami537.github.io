@@ -1,4 +1,5 @@
 .claude/
+/.ai/
 __pycache__/
 /essays/
 /archive.html
